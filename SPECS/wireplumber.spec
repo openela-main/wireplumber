@@ -1,6 +1,6 @@
 Name:       wireplumber
-Version:    0.5.5
-Release:    2%{?dist}
+Version:    0.5.10
+Release:    1%{?dist}
 Summary:    A modular session/policy manager for PipeWire
 
 License:    MIT
@@ -132,6 +132,14 @@ fi
 %{_datadir}/doc/wireplumber/
 
 %changelog
+* Mon Jun 30 2025 Wim Taymans <wtaymans@redhat.com> - 0.5.10-1
+- wireplumber 0.5.10
+  Resolves: DESKTOP-1859
+
+* Fri Mar 14 2025 Wim Taymans <wtaymans@redhat.com> - 0.5.8-1
+- wireplumber 0.5.8
+  Resolves: RHEL-72787
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.5.5-2
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
