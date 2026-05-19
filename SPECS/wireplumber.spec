@@ -1,5 +1,5 @@
 Name:       wireplumber
-Version:    0.4.14
+Version:    0.5.12
 Release:    1%{?dist}
 Summary:    A modular session/policy manager for PipeWire
 
@@ -52,6 +52,13 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
+%package        doc
+Summary:        Documentation for %{name}
+Recommends:     %{name}%{?_isa} = %{version}-%{release}
+
+%description doc
+This package contains the documentation for WirePlumber.
+
 %description
 WirePlumber is a modular session/policy manager for PipeWire and a
 GObject-based high-level library that wraps PipeWire's API, providing
@@ -75,6 +82,9 @@ managing PipeWire.
 
 # Create local config skeleton
 mkdir -p %{buildroot}%{_sysconfdir}/wireplumber/{bluetooth.lua.d,common,main.lua.d,policy.lua.d}
+
+# Create missing empty system config dirs for other packages to drop files in
+mkdir -p %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d
 
 %find_lang %{name}
 
@@ -101,23 +111,35 @@ fi
 %dir %{_sysconfdir}/wireplumber/main.lua.d
 %dir %{_sysconfdir}/wireplumber/policy.lua.d
 %{_datadir}/wireplumber/
+%{_datadir}/zsh/site-functions/_wpctl
 %{_userunitdir}/wireplumber.service
 %{_userunitdir}/wireplumber@.service
 
 %files libs -f %{name}.lang
 %license LICENSE
-%dir %{_libdir}/wireplumber-0.4/
-%{_libdir}/wireplumber-0.4/libwireplumber-*.so
-%{_libdir}/libwireplumber-0.4.so.*
-%{_libdir}/girepository-1.0/Wp-0.4.typelib
+%dir %{_libdir}/wireplumber-0.5/
+%{_libdir}/wireplumber-0.5/libwireplumber-*.so
+%{_libdir}/libwireplumber-0.5.so.*
+%{_libdir}/girepository-1.0/Wp-0.5.typelib
 
 %files devel
-%{_includedir}/wireplumber-0.4/
-%{_libdir}/libwireplumber-0.4.so
-%{_libdir}/pkgconfig/wireplumber-0.4.pc
-%{_datadir}/gir-1.0/Wp-0.4.gir
+%{_includedir}/wireplumber-0.5/
+%{_libdir}/libwireplumber-0.5.so
+%{_libdir}/pkgconfig/wireplumber-0.5.pc
+%{_datadir}/gir-1.0/Wp-0.5.gir
+
+%files doc
+%{_datadir}/doc/wireplumber/
 
 %changelog
+* Fri Nov 21 2025 Wim Taymans <wtaymans@redhat.com> - 0.5.12-1
+- Update to version 0.5.12
+  Resolves: RHEL-123624
+
+* Mon Jul 07 2025 Wim Taymans <wtaymans@redhat.com> - 0.5.10-1
+- Update to version 0.5.10
+  Resolves: DESKTOP-2313
+
 * Wed Mar 22 2023 Wim Taymans <wtaymans@redhat.com> - 0.4.14-1
 - Update to version 0.4.14
   Resolves: rhbz#2180783
